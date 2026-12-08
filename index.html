@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Responsive basic and premium phone number input UI with Indian country code and validation.">
+<title>Phone Input UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>PHONE INPUT UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="section basic-section">
+    <h2>BASIC PHONE INPUT</h2>
+    <div class="basic-field">
+      <span class="basic-code">+91</span>
+      <span class="separator"></span>
+      <input id="basic-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Enter phone number" aria-label="Basic phone number">
+    </div>
+    <p class="hint" id="basic-hint" aria-live="polite"></p>
+  </section>
+
+  <section class="section premium-section">
+    <h2>PREMIUM PHONE INPUT</h2>
+    <div class="premium-field" id="premium-field">
+      <label class="floating-label" for="premium-phone">Phone Number</label>
+      <div class="phone-control">
+        <button class="country-button" id="country-button" type="button" aria-label="Country code India" aria-expanded="false">
+          <span class="flag" aria-hidden="true">🇮🇳</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+        </button>
+        <span class="dial-code">+91</span>
+        <span class="premium-separator"></span>
+        <input id="premium-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Enter phone number" aria-label="Premium phone number" aria-describedby="phone-status">
+        <span class="validation-icon" id="validation-icon" aria-hidden="true"></span>
+      </div>
+      <div class="country-menu" id="country-menu" hidden>
+        <button type="button" data-country="IN" data-code="+91"><span>🇮🇳</span> India <span class="country-code">+91</span></button>
+        <button type="button" data-country="US" data-code="+1"><span>🇺🇸</span> United States <span class="country-code">+1</span></button>
+        <button type="button" data-country="GB" data-code="+44"><span>🇬🇧</span> United Kingdom <span class="country-code">+44</span></button>
+      </div>
+    </div>
+    <p class="phone-status" id="phone-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript source preview">
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+      <pre><code>&lt;div class="premium-field"&gt;
+  &lt;label for="phone"&gt;Phone Number&lt;/label&gt;
+  &lt;div class="phone-control"&gt;
+    &lt;button class="country-button"&gt;
+      🇮🇳
+    &lt;/button&gt;
+    &lt;span class="dial-code"&gt;+91&lt;/span&gt;
+    &lt;input type="tel"
+      placeholder="Enter phone number"&gt;
+    &lt;span class="validation-icon"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.premium-field {
+  position: relative;
+  border: 1.5px solid #3995f5;
+  border-radius: 11px;
+  padding: 10px 12px;
+  background: #fff;
+  box-shadow: 0 5px 15px #3295f522;
+}
+.floating-label {
+  position: absolute;
+  top: -7px;
+  left: 14px;
+  padding: 0 4px;
+  background: #f4f5fa;
+  color: #2795e8;
+  font-size: 11px;
+}
+.phone-control {
+  display: flex;
+  align-items: center;
+}</code></pre>
+    </article>
+    <article class="code-panel wide">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>JAVASCRIPT</b></header>
+      <pre><code>phoneInput.addEventListener("input", () =&gt; {
+  const digits = phoneInput.value.replace(/\D/g, "");
+  phoneInput.value = digits.slice(0, 10);
+
+  if (digits.length === 10) {
+    field.classList.add("valid");
+    field.classList.remove("invalid");
+  } else if (digits.length > 0) {
+    field.classList.add("invalid");
+    field.classList.remove("valid");
+  } else {
+    field.classList.remove("valid", "invalid");
+  }
+});</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
